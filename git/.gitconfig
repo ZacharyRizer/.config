@@ -4,3 +4,6 @@
 
 [credential]
     helper = manager
+
+[includeIf "gitdir:~/Fearless/FAMLI/"]
+	path = ~/.famli.gitconfig

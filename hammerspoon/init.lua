@@ -46,7 +46,7 @@ spoon.SpoonInstall:andUse("AppLauncher", {
 		w = "Ghostty",
 		e = "Brave Browser",
 		a = "Claude",
-		-- s = "",
+		s = "Messages",
 		d = "Slack",
 	},
 })
