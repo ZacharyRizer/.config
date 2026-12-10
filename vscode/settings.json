@@ -1,0 +1,134 @@
+{
+  // ---------------------------------------------------------------------------
+  // Vim emulation (VSCodeVim). Mirrors ~/.config/nvim: settings.lua + keymaps.lua
+  // ---------------------------------------------------------------------------
+  "vim.leader": "<space>",
+  "vim.useSystemClipboard": true, // clipboard = unnamedplus
+  "vim.ignorecase": true,
+  "vim.smartcase": true,
+  "vim.incsearch": true,
+  "vim.hlsearch": true,
+  "vim.visualstar": true, // v_* and v_# search the selection
+  "vim.timeout": 250, // timeoutlen
+  "vim.surround": true, // nvim-surround
+  "vim.easymotion": true, // stand-in for flash.nvim
+  "vim.highlightedyank.enable": true,
+  "vim.highlightedyank.duration": 100,
+
+  "vim.normalModeKeyBindingsNonRecursive": [
+    // ---- telescope
+    { "before": ["<leader>", "f"], "commands": ["workbench.action.quickOpen"] },
+    { "before": ["<leader>", "F"], "commands": ["workbench.action.quickOpen"] },
+    { "before": ["<leader>", "g"], "commands": ["workbench.action.quickTextSearch"] },
+    { "before": ["<leader>", "G"], "commands": ["workbench.action.replaceInFiles"] },
+    { "before": ["<leader>", "h"], "commands": ["workbench.action.showAllEditors"] },
+    { "before": ["<leader>", "H"], "commands": ["workbench.action.openRecent"] },
+    { "before": ["<leader>", "c"], "commands": ["workbench.action.showCommands"] },
+    { "before": ["<leader>", "M"], "commands": ["workbench.action.openGlobalKeybindings"] },
+
+    // ---- misc
+    { "before": ["<leader>", "`"], "commands": ["workbench.action.openSettingsJson"] },
+    { "before": ["<leader>", "p"], "commands": ["workbench.action.files.newUntitledFile"] },
+    { "before": ["<C-c>"], "commands": [":nohl"] },
+
+    // ---- windows (<C-w> family)
+    { "before": ["<C-w>", "h"], "commands": ["workbench.action.navigateLeft"] },
+    { "before": ["<C-w>", "j"], "commands": ["workbench.action.navigateDown"] },
+    { "before": ["<C-w>", "k"], "commands": ["workbench.action.navigateUp"] },
+    { "before": ["<C-w>", "l"], "commands": ["workbench.action.navigateRight"] },
+    { "before": ["<C-w>", "v"], "commands": ["workbench.action.splitEditorRight"] },
+    { "before": ["<C-w>", "s"], "commands": ["workbench.action.splitEditorDown"] },
+    { "before": ["<C-w>", "q"], "commands": ["workbench.action.closeEditorsInGroup"] },
+    { "before": ["<C-w>", "o"], "commands": ["workbench.action.joinAllGroups"] },
+    { "before": ["<C-w>", "="], "commands": ["workbench.action.evenEditorWidths"] },
+    { "before": ["<C-w>", "m"], "commands": ["workbench.action.toggleMaximizeEditorGroup"] },
+
+    // ---- lsp
+    { "before": ["g", "r"], "commands": ["editor.action.goToReferences"] },
+    { "before": ["g", "d"], "commands": ["editor.action.revealDefinition"] },
+    { "before": ["g", "i"], "commands": ["editor.action.goToImplementation"] },
+    { "before": ["g", "t"], "commands": ["editor.action.goToTypeDefinition"] },
+    { "before": ["<leader>", "l", "a"], "commands": ["editor.action.quickFix"] },
+    { "before": ["<leader>", "l", "d"], "commands": ["workbench.actions.view.problems"] },
+    { "before": ["<leader>", "l", "s"], "commands": ["workbench.action.gotoSymbol"] },
+    { "before": ["<leader>", "r", "n"], "commands": ["editor.action.rename"] },
+    { "before": ["[", "d"], "commands": ["editor.action.marker.prev"] },
+    { "before": ["]", "d"], "commands": ["editor.action.marker.next"] },
+    { "before": ["<leader>", "t", "d"], "commands": ["errorLens.toggle"] }, // needs Error Lens
+
+    // ---- git (gitsigns)
+    { "before": ["[", "c"], "commands": ["workbench.action.editor.previousChange"] },
+    { "before": ["]", "c"], "commands": ["workbench.action.editor.nextChange"] },
+    { "before": ["g", "b"], "commands": ["gitlens.toggleLineBlame"] }, // needs GitLens
+
+    // ---- editing
+    { "before": ["*"], "after": ["*", "N"] },
+    { "before": ["#"], "after": ["#", "N"] },
+    { "before": ["J"], "after": ["m", "z", "J", "`", "z"] },
+    { "before": ["<leader>", "d"], "after": ["\"", "_", "d"] },
+    { "before": ["<leader>", "D"], "after": ["\"", "_", "D"] },
+    { "before": ["<leader>", "/"], "commands": ["editor.action.commentLine"] }
+  ],
+
+  "vim.normalModeKeyBindings": [
+    // flash.nvim `s` -> easymotion two-character jump
+    { "before": ["s"], "after": ["<leader>", "<leader>", "2", "s"] }
+  ],
+
+  "vim.visualModeKeyBindingsNonRecursive": [
+    { "before": ["<"], "after": ["<", "g", "v"] },
+    { "before": [">"], "after": [">", "g", "v"] },
+    { "before": ["J"], "commands": ["editor.action.moveLinesDownAction"] },
+    { "before": ["K"], "commands": ["editor.action.moveLinesUpAction"] },
+    { "before": ["<leader>", "d"], "after": ["\"", "_", "d"] },
+    { "before": ["<leader>", "D"], "after": ["\"", "_", "D"] },
+    { "before": ["<leader>", "G"], "commands": ["workbench.action.replaceInFiles"] },
+    { "before": ["<leader>", "/"], "commands": ["editor.action.commentLine"] }
+  ],
+
+  // ---------------------------------------------------------------------------
+  // Editor / UI (settings.lua)
+  // ---------------------------------------------------------------------------
+  "workbench.colorTheme": "Tokyo Night",
+  "workbench.startupEditor": "none",
+  "workbench.editor.openSideBySideDirection": "right", // splitright
+  "workbench.tree.renderIndentGuides": "always",
+
+  "editor.lineNumbers": "relative",
+  "editor.cursorSurroundingLines": 10, // scrolloff
+  "editor.cursorSurroundingLinesStyle": "all",
+  "editor.renderLineHighlight": "all", // cursorline
+  "editor.glyphMargin": true, // signcolumn
+  "editor.wordWrap": "off",
+  "editor.minimap.enabled": false,
+  "editor.guides.indentation": true,
+  "editor.guides.bracketPairs": false,
+  "editor.autoClosingBrackets": "always", // nvim-autopairs
+  "editor.acceptSuggestionOnEnter": "on", // blink.cmp preset "enter"
+  "editor.parameterHints.enabled": true,
+  "editor.inlayHints.enabled": "offUnlessPressed", // hold Ctrl+Alt to peek
+  "editor.detectIndentation": false,
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.formatOnSave": true, // conform.nvim format_on_save
+  "files.trimTrailingWhitespace": true,
+  "files.autoSave": "off",
+
+  "explorer.autoReveal": true, // nvim-tree update_focused_file
+  "explorer.compactFolders": false,
+
+  // keys the terminal must not swallow (window nav, resize, toggle)
+  "terminal.integrated.commandsToSkipShell": [
+    "workbench.action.navigateLeft",
+    "workbench.action.navigateRight",
+    "workbench.action.navigateUp",
+    "workbench.action.navigateDown",
+    "workbench.action.increaseViewWidth",
+    "workbench.action.decreaseViewWidth",
+    "workbench.action.increaseViewHeight",
+    "workbench.action.decreaseViewHeight",
+    "workbench.action.terminal.toggleTerminal"
+  ],
+
+  "extensions.experimental.affinity": { "vscodevim.vim": 1 }
+}
